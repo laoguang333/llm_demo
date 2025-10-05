@@ -1,0 +1,30 @@
+model:
+  name: gpt2
+  revision: main
+
+tokenizer:
+  name: gpt2
+  padding_side: left
+
+data:
+  path: data/sample_corpus.txt
+  validation_ratio: 0.1
+
+training:
+  block_size: 128
+  batch_size: 2
+  eval_batch_size: 2
+  gradient_accumulation_steps: 1
+  epochs: 1
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_steps: 10
+  logging_steps: 5
+  save_total_limit: 1
+  output_dir: outputs/full_finetune
+  seed: 42
+  fp16: false
+  evaluation_strategy: steps
+  eval_steps: 20
+  save_steps: 0
+  push_to_hub: false
